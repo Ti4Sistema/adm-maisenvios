@@ -29,6 +29,27 @@ export const router = createRouter({
           meta: { permission: PERMISSIONS.REGISTRATIONS_READ },
         },
         {
+          path: 'testes',
+          component: () => import('./pages/PrepostTestsPage.vue'),
+          meta: { permission: PERMISSIONS.PREPOST_TESTS_READ },
+        },
+        {
+          path: 'testes/execucoes/:id',
+          component: () => import('./pages/PrepostTestRunPage.vue'),
+          props: true,
+          meta: { permission: PERMISSIONS.PREPOST_TESTS_READ },
+        },
+        {
+          path: 'testes/cenarios',
+          component: () => import('./pages/PrepostTestCatalogPage.vue'),
+          meta: { permission: PERMISSIONS.PREPOST_TESTS_READ },
+        },
+        {
+          path: 'testes/roteiro',
+          component: () => import('./pages/PrepostManualPage.vue'),
+          meta: { permission: PERMISSIONS.PREPOST_TESTS_READ },
+        },
+        {
           path: 'administradores',
           component: () => import('./pages/AdministratorsPage.vue'),
           meta: { permission: PERMISSIONS.ADMINISTRATORS_READ },

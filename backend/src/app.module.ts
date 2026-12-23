@@ -8,6 +8,7 @@ import { AuthModule } from './auth/auth.module';
 import { dataSourceOptions } from './database/data-source';
 import { HealthController } from './health/health.controller';
 import { AdministratorsModule } from './administrators/administrators.module';
+import { PrepostTestsModule } from './prepost-tests/prepost-tests.module';
 import { RegistrationsModule } from './registrations/registrations.module';
 
 @Module({
@@ -17,6 +18,7 @@ import { RegistrationsModule } from './registrations/registrations.module';
     AuthModule,
     AdministratorsModule,
     RegistrationsModule,
+    PrepostTestsModule,
   ],
   controllers: [HealthController],
   providers: [

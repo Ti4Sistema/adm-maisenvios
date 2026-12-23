@@ -10,4 +10,5 @@ Sistema administrativo isolado do monorepo `maisenvios`. Não acessa o banco del
 - **Acesso:** toda rota exige sessão, salvo `@Public()`. A checagem de permissão no frontend só controla a tela; quem decide é a API.
 - **Auditoria:** novas entidades de negócio usam `@Auditable` e são alteradas com `save()` ou `remove()`. Migrations não passam pela auditoria.
 - **Banco:** nunca use `synchronize`. Toda mudança de schema é uma migration.
+- **Referências de preço:** `backend/src/prepost-tests/expected-prices.ts` guarda o resultado esperado dos testes de pré-postagem. Só mude quando o dono do projeto pedir, numa tarefa só deste projeto e depois de ele conferir a diferença na tela. Nunca ajuste uma referência para um teste passar, nem junto com uma mudança no `maisenvios`.
 - **Idioma:** interface, mensagens de erro e comentários em português do Brasil; identificadores em inglês.

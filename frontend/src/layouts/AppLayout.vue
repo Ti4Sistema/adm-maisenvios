@@ -19,7 +19,7 @@ interface NavItem {
 
 const router = useRouter();
 const route = useRoute();
-// Menu suspenso aberto no computador (Pré-cadastros ou a conta) e menu do celular.
+// Menu suspenso aberto no computador (Pré-cadastros, Testes ou a conta) e menu do celular.
 const openMenu = ref<string | null>(null);
 const mobileOpen = ref(false);
 const navbar = ref<HTMLElement>();
@@ -35,6 +35,16 @@ const items = computed(() => {
       ],
     });
   }
+  if (can(PERMISSIONS.PREPOST_TESTS_READ)) {
+    result.push({
+      label: 'Testes',
+      children: [
+        { to: '/testes', label: 'Execuções', icon: 'play', color: 'bg-emerald-600' },
+        { to: '/testes/cenarios', label: 'Cenários e contas', icon: 'list', color: 'bg-sky-600' },
+        { to: '/testes/roteiro', label: 'Roteiro manual', icon: 'clipboard', color: 'bg-violet-600' },
+      ],
+    });
+  }
   if (can(PERMISSIONS.ADMINISTRATORS_READ)) result.push({ label: 'Administradores', to: '/administradores' });
   if (can(PERMISSIONS.AUDIT_READ)) result.push({ label: 'Auditoria', to: '/auditoria' });
   return result;
@@ -42,7 +52,7 @@ const items = computed(() => {
 
 function isActive(item: NavItem) {
   if (item.to) return route.path === item.to;
-  return item.children?.some(({ to }) => route.path === to) ?? false;
+  return item.children?.some(({ to }) => route.path === to || route.path.startsWith(`${to}/execucoes/`)) ?? false;
 }
 
 function toggle(menu: string) {
