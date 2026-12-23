@@ -19,6 +19,9 @@ const PATHS: Record<string, string> = {
   key: 'M15 7a4 4 0 1 1-3.9 5H3v3h3v2h3v-2h2.1A4 4 0 0 1 15 7Zm1 3h.01',
   logout: 'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',
   check: 'M5 12l4 4 10-10',
+  play: 'M7 5v14l11-7L7 5Z',
+  list: 'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',
+  clipboard: 'M9 4h6v3H9zM9 5H6v15h12V5h-3M9 13l2 2 4-4',
 };
 
 defineProps<{ name: string }>();

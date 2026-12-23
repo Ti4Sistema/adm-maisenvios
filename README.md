@@ -71,6 +71,17 @@ As telas **Pré-cadastros › Clientes** (`/pre-cadastros/clientes`) e **Pré-ca
 
 Para incluir um campo: acrescente em `FIELDS`, crie a coluna na entidade `Registration`, gere a migration e inclua o texto em `frontend/src/audit/labels.ts`.
 
+## Testes de pré-postagem
+
+As telas **Testes › Execuções**, **Cenários e contas** e **Roteiro manual** (`/testes`) cotam e criam pré-postagens na Mais Envios. O resultado é comparado com as referências guardadas neste projeto. O plano e as decisões estão em `docs/plano-testes-prepostagem.md`; as contas que precisam existir no portal, em `docs/contas-de-teste.md`.
+
+- Preencha `MAISENVIOS_TEST_PASSWORD` no `.env` da API (veja `backend/.env.example`). Sem ela as telas abrem, mas nada é executado.
+- Enquanto a conta `qapreco.interno` não existe no portal, `MAISENVIOS_INTERNAL_LOGIN` (e, se a senha for outra, `MAISENVIOS_INTERNAL_PASSWORD`) faz as cotações e a simulação de cliente entrarem com outro usuário interno. A tela avisa quando isso está em uso. A criação no QA e os testes de acesso continuam precisando das contas de teste.
+- Os perfis, os cenários e as contas ficam em `backend/src/prepost-tests/` (`profiles.ts`, `catalog.ts`, `accounts.ts`). Os resultados esperados ficam em `expected-prices.ts`.
+- **Cotação** roda em QA e produção e não cria nada. **Simular cliente** cota como um cliente real. **Criação no QA** cria pré-postagens de verdade, só para os clientes de teste e só no QA: elas vão para os Correios e debitam o limite, por isso exigem a permissão `prepost_tests.create`.
+- Quando um preço muda de propósito, confira a diferença na execução, use **Gerar referências** e cole o conteúdo em `expected-prices.ts`, num commit só deste projeto.
+- Os testes automáticos usam uma Mais Envios falsa (`prepost-tests.e2e.spec.ts`): `yarn test` nunca chama o QA nem a produção.
+
 ## Como adicionar uma permissão
 
 1. Inclua em `PERMISSIONS`, em `backend/src/access/permissions.ts`.

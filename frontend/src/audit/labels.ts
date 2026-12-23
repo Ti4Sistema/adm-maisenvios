@@ -7,12 +7,15 @@ const ACTIONS: Record<string, string> = {
   'auth.logout': 'Saiu do sistema',
   'auth.login_failed': 'Login recusado',
   'access.denied': 'Acesso negado',
+  'prepost_tests.run': 'Rodou os testes de pré-postagem',
+  'prepost_tests.manual_check': 'Conferiu pré-postagem do roteiro manual',
 };
 
 const ENTITIES: Record<string, string> = {
   administrator: 'Administrador',
   administrator_role: 'Papel do administrador',
   registration: 'Pré-cadastro',
+  prepost_test_run: 'Teste de pré-postagem',
   // Valores gravados antes da troca de nome: a auditoria não pode ser alterada.
   user: 'Administrador',
   user_role: 'Papel do administrador',
@@ -92,6 +95,9 @@ const FIELDS: Record<string, string> = {
   approvedAt: 'Aprovado em',
   approvedById: 'Aprovado por',
   createdById: 'Criado por',
+  // Testes de pré-postagem (backend/src/prepost-tests).
+  environments: 'Ambientes',
+  trigger: 'Origem',
 };
 
 export const auditActions = Object.entries(ACTIONS).map(([value, label]) => ({
